@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#7a0000;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 30px;
+  background:#5c0000;
+  position:sticky;
+  top:0;
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-left img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+}
+
+.nav-left h2{
+  font-family:'Playfair Display',serif;
+  color:gold;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:20px;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+}
+
+nav a:hover{
+  color:gold;
+}
+
+.cta{
+  background:gold;
+  color:#7a0000;
+  padding:6px 12px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero{
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:3rem;
+  font-family:'Playfair Display',serif;
+  color:gold;
+}
+
+.tagline{
+  margin:10px;
+  opacity:0;
+  transform:translateX(-100%);
+  animation:slideOnce 2s ease forwards;
+}
+
+@keyframes slideOnce{
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+.btn{
+  display:inline-block;
+  padding:12px 26px;
+  background:linear-gradient(135deg, gold, #f5c542);
+  color:#7a0000;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:600;
+  letter-spacing:1px;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:40px;
+}
+
+.card{
+  background:#a00000;
+  padding:20px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+.about-cards{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:40px;
+  padding:40px;
+}
+.about-cards .card{
+  width:100%;
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+}
+.glow-name{
+  color:gold;
+  animation:glowEffect 2s ease forwards;
+}
+
+@keyframes glowEffect{
+  0%{
+    text-shadow:0 0 0px gold;
+    opacity:0.7;
+  }
+  50%{
+    text-shadow:0 0 15px gold, 0 0 25px gold;
+    opacity:1;
+  }
+  100%{
+    text-shadow:0 0 5px gold;
+  }
+}
+
+.services-section{
+  padding:60px 40px;
+}
+
+/* HEADING */
+.section-heading{
+  text-align:center;
+  font-size:2.5rem;
+  color:gold;
+  font-family:'Playfair Display', serif;
+  margin-bottom:40px;
+  letter-spacing:1px;
+}
+
+/* LAYOUT */
+.services-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+
+  max-width:900px;   /* controls width */
+  margin:0 auto;     /* centers it */
+}
+
+/* EACH ROW */
+.service-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  font-size:16px;
+}
+
+/* PRICE STYLE (UPDATED TO MATCH RED THEME) */
+.price{
+  background:#a00000; /* deep red tone */
+  color:gold;
+  padding:8px 18px;
+  border-radius:20px;
+  font-weight:500;
+}
+
+/* HOVER (premium touch) */
+.service-item:hover .price{
+  background:gold;
+  color:#7a0000;
+}
+
+.sub-heading{
+  text-align:center;
+  color:gold;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.9rem;
+  letter-spacing:1.5px;
+  margin-bottom:20px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  .services-container{
+    grid-template-columns:1fr;
+  }
+}
+/* GALLERY */
+.gallery{
+  column-count:3;       /* number of columns */
+  column-gap:15px;
+  padding:40px;
+}
+
+.gallery img,
+.gallery video{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+  break-inside:avoid;   /* VERY IMPORTANT */
+  transition:0.3s;
+}
+
+.gallery img:hover,
+.gallery video:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 15px gold;
+}
+@media(max-width:768px){
+  .gallery{
+    column-count:2;
+  }
+}
+
+@media(max-width:480px){
+  .gallery{
+    column-count:1;
+  }
+}
+/* SECTION */
+.contact-section{
+  padding:60px 20px;
+}
+
+/* CONTAINER */
+.contact-container{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+/* CARD */
+.contact-card{
+  width:300px;
+  padding:40px 20px;
+  text-align:center;
+  background:#8b0000;
+  border-radius:20px;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+
+  border:1px solid rgba(255,215,0,0.3);
+}
+
+/* ICON CIRCLE */
+.icon{
+  width:60px;
+  height:60px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  color:white;
+}
+
+/* BRAND COLORS */
+.call{background:#d4af37;}       /* gold */
+.whatsapp{background:#25D366;}
+.instagram{background:#C13584;}
+
+/* TEXT */
+.contact-card p{
+  font-size:16px;
+  letter-spacing:0.5px;
+}
+
+/* HOVER EFFECT */
+.contact-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  border:1px solid gold;
+}
+
+/* FLOATING */
+.floating{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.floating a{
+  background:gold;
+  padding:10px;
+  border-radius:50%;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav ul{flex-wrap:wrap;}
+  .hero h1{font-size:2rem;}
+}
+.floating{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:1000;
+}
+
+.floating a{
+  background:gold;
+  color:#7a0000;
+  padding:12px;
+  border-radius:50%;
+  font-size:18px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.floating a:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 10px gold;
+}
+
+.floating{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:1000;
+}
+
+.floating a{
+  width:50px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:white;
+  font-size:18px;
+  text-decoration:none;
+  animation:pulse 1.5s infinite;
+  transition:1s;
+}
+
+/* Individual brand colors (subtle luxury tones) */
+.call{background:#d4af37;}        /* gold */
+.whatsapp{background:#25D366;}
+.instagram{background:#C13584;}
+
+/* Hover effect */
+.floating a:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 15px rgba(255,215,0,0.6);
+}
+
+/* Pulsating animation */
+@keyframes pulse{
+  0%{
+    box-shadow:0 0 0 0 rgba(255,255,255,0.4);
+  }
+  70%{
+    box-shadow:0 0 0 10px rgba(255,255,255,0);
+  }
+  100%{
+    box-shadow:0 0 0 0 rgba(255,255,255,0);
+  }
+}
+
+.hero-logo{
+  width:250px;
+  border-radius:50%;
+  margin-top:20px;
+}
+
+@media(max-width:768px){
+  .hero-logo{
+    width:180px;
+  }
+}
